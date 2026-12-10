@@ -24,6 +24,30 @@
           "value": "这一结论完整刻画了隐式定义的整数系数幂级数中的奇项，下标 $n$ 恰为比 $2$ 的幂小 $1$ 的非负整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The r = 0 product is empty and the summand equals one. At degree zero the sum has only that term, and at n = 0 the parity assertion includes the witness k = 0.",
+        "correspondence": {
+          "conclusion": "For every natural n, coeff n A is odd exactly when some natural k satisfies n + 1 = 2^k. This is the same support as the source condition n = 2^k − 1.",
+          "correspondence": "Taking the coefficient of degree N converts the formal sum into the exact Lean coefficient identity. Finset.range r with index k + 1 gives the source product, and positivity of powers of two gives the index rewrite.",
+          "definitions": "A(x) denotes an ordinary integer formal series. The numerator carries the factorial and triangular exponent, and the denominator is the product of formal units indexed from one through r.",
+          "hypotheses": "The constant coefficient is one and the defining series identity holds. Lean expresses the identity for every coefficient using exactly the finite range of contributing indices.",
+          "reviewer": "site-review-4ywUXsQI3D-O1TX57PbGQNwcIkgwr_40YmSmre4OXBk",
+          "scope": "The scope is the single original biconditional in A222013. Both directions and the zero index are included. The comparative identities and cross-references pose no independent questions.",
+          "source_statement": "The archived A222013 heading defines A(x), OFFSET includes zero, and Hanna’s signed December 6, 2024 COMMENTS line states the full parity biconditional."
+        },
+        "dependencies": "Mathlib supplies integer formal series, integer parity and invOfUnit. The proof adapter uses the fixed TrureTuring generating_unique, generatingSeries, and hanna_conjecture declarations.",
+        "domains": "Use PowerSeries ℤ for the generating series, integer coefficients for oddness, and ℕ for the summand indices, coefficient degrees, theorem indices and power-of-two exponents.",
+        "evidence": {
+          "audit_sha256": "0610e24169f78657dc29b1f3b5416e9cac0deb9f3e94d988b778e95a0d2f007c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f4db228e682faee7ad2839e08a9560b40a8a911efed9d11149809e88c1384a"
+        },
+        "nonvacuity": "The fixed upstream generating_equation produces a normalized series satisfying the full coefficient identity. The upstream generating_unique identifies it with every A meeting the target hypotheses.",
+        "preparer": "site-publication-c9266b6843001ed747a7481e05ccef117708ad9e",
+        "reviewer": "site-review-4ywUXsQI3D-O1TX57PbGQNwcIkgwr_40YmSmre4OXBk",
+        "source_sha256": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c",
+        "target_digest": "5ef7ef9b33098ff55656e664d4df30b37e80fc2b20be123e2a8e394b998eb410"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna",
@@ -35,7 +59,7 @@
         "revision": "c9266b6843001ed747a7481e05ccef117708ad9e",
         "sha256": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ef7ef9b33098ff55656e664d4df30b37e80fc2b20be123e2a8e394b998eb410"
     }
   }
