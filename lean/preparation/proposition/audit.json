@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The degree zero term is one because r = 0 gives the empty product and every r greater than zero contributes zero in degree zero.",
+      "clause": "integer-series-normalization",
+      "conclusion": "The normalized series is the object of the parity assertion. Normalization is the first hypothesis, and the defining equation is retained as a separate antecedent.",
+      "definitions": "The ordinary formal expansion identifies a(n) with coeff n A. Evaluating the series at zero is taking constantCoeff A, which is an integer here.",
+      "dependencies": "The source term needs ordinary formal power series over the integers and their coefficient and constant coefficient operators as provided by Mathlib.",
+      "hypotheses": "The frozen text explicitly selects A(0) = 1. This value agrees with the degree zero coefficient in OEIS EXAMPLE and is forced by the defining sum at degree zero.",
+      "nonvacuity": "The fixed upstream generating_equation gives constant coefficient one for generatingSeries and supplies every required coefficient identity.",
+      "quantifiers": "The Lean clause ranges over every A in PowerSeries ℤ. The next antecedent fixes the defining equation, and the asserted parity property therefore applies to the uniquely specified source series.",
+      "scope_and_credit": "The normalized series comes from Hanna’s OEIS entry, specifically the sequence heading and EXAMPLE lines 258 and 262 in the archived source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 0 the product is empty, the factorial is one and both powers have exponent zero, so the term is the power series one.",
+      "clause": "factorial-product-summand",
+      "conclusion": "The Lean definition expresses the source quotient by multiplication with invOfUnit. The exponent r(r+1)/2 is integral because adjacent natural numbers have even product.",
+      "definitions": "The target multiplies the coefficient embedding of r factorial, X to power r, A to power r(r+1)/2, and the inverse of the product with factors 1 + (k+1) X A^(k+1).",
+      "dependencies": "Mathlib formal multiplication, powers, and invOfUnit yield division by this unit. The fixed upstream summand specializes to the same definition over the integers.",
+      "hypotheses": "Every factor has constant coefficient one because of the displayed X, so the product is a unit with constant coefficient one for all A.",
+      "nonvacuity": "The unit inverse and product are defined at every natural r. At r = 1 the factor and numerator give x A(x) divided by 1 + x A(x), as shown in the source.",
+      "quantifiers": "The summand is defined for each natural index r. The Lean product ranges over k in Finset.range r, which becomes 1 through r in the source after adding one.",
+      "scope_and_credit": "The summand is from Hanna’s A222013 sequence heading, with the same triangular power and denominator displayed in the subsequent EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N = 0 only r = 0 remains. The index r = N stays in the window because the order argument removes only r > N.",
+      "clause": "degreewise-coefficient-equation",
+      "conclusion": "The coefficient equation is equivalent to equality of the two formal series. Comparing all coefficients recovers the full defining identity.",
+      "definitions": "Because the r-th term contains X^r, its degree N coefficient vanishes for N < r. Equality at all degrees thus expresses the stated formal series identity.",
+      "dependencies": "Formal divisibility by X^r implies the vanishing assertion, also recorded as term_coeff_eq_zero at fixed upstream lines 43–45.",
+      "hypotheses": "The coefficient equations express the implicit generating equation in the frozen assumptions and are imposed along with the normalization A(0) = 1.",
+      "nonvacuity": "The fixed upstream generating_equation provides a series satisfying the entire coefficient system and generating_unique identifies every normalized solution.",
+      "quantifiers": "The coefficient identity is imposed at every natural degree N. At that degree the sum over Finset.range (N + 1) uses exactly the indices from zero through N.",
+      "scope_and_credit": "The degreewise finite sum formalizes the exact generating equation in Hanna’s entry. It covers every coefficient and imposes no numeric search bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the constant coefficient equals one and the witness k = 0 gives 2^0 = 0 + 1. Neither the prose nor the Lean target omits this index.",
+      "clause": "all-index-parity-biconditional",
+      "conclusion": "The biconditional keeps both implications. An odd coefficient forces a power of two for n + 1, and any such power of two forces an odd coefficient.",
+      "definitions": "Odd applies to the integer coefficient coeff n A. The equation n + 1 = 2^k is equivalent to n = 2^k − 1 because the natural power of two is positive.",
+      "dependencies": "For source meaning the only ingredients are the defined series, integer oddness and natural powers. The proposed Lean adapter cites generating_unique and hanna_conjecture at the fixed commit.",
+      "hypotheses": "The parity assertion follows the integer series normalization and defining coefficient equations. There is no extra parity, index, or convergence hypothesis.",
+      "nonvacuity": "The normalized series exists by generating_equation, and at index zero the coefficient one and exponent zero exhibit both properties in the equivalence.",
+      "quantifiers": "For each n in ℕ the right hand side asks for some k in ℕ. OFFSET starts at zero and the written source explicitly uses nonnegative integers for n and k.",
+      "scope_and_credit": "Hanna posed this exact all-index equivalence on December 6, 2024. Su proved it in a separate November 5, 2026 OEIS comment. The fixed TrureTuring declaration is the formal proof cited for CI.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f4db228e682faee7ad2839e08a9560b40a8a911efed9d11149809e88c1384a",
+  "repository": "lean4human/L4H-20261210-113452-4281-oeis-a222013-factorial-product-sum-catalan-parity",
+  "reviewer_operation": "site-review-4ywUXsQI3D-O1TX57PbGQNwcIkgwr_40YmSmre4OXBk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The archived A222013 sequence heading, OFFSET, EXAMPLE and December 6, 2024 COMMENTS line together supply the full source claim. The four anchored clauses cover the integer formal series and its normalization, the precise factorial product summand, the coefficientwise equality at every degree, and the all-index parity biconditional. The November 5, 2026 signed proof is attributed separately, and no related identity is posed as a further question.",
+  "source_digest": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c",
+  "target_id": "proposition"
+}
