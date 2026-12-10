@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the formal power series in $\\mathbb{Z}[[x]]$ with $A(0)=1$ satisfying",
+      "id": "integer-series-normalization",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ, constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$ A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r(r+1)/2}}{\\prod_{k=1}^{r}\\bigl(1+kxA(x)^k\\bigr)}. $$",
+      "id": "factorial-product-summand",
+      "lean_fragment": "private noncomputable def a222013Term (r : ℕ) (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  C (r.factorial : ℤ) * X ^ r * A ^ (r * (r + 1) / 2) *\n    invOfUnit (∏ k ∈ Finset.range r, (1 + C ((k + 1 : ℕ) : ℤ) * X * A ^ (k + 1))) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product for $r=0$ is $1$. Each denominator has degree-zero coefficient $1$ and is inverted in $\\mathbb{Z}[[x]]$. The summand with index $r$ is divisible by $x^r$, so at degree $N$ the sum uses exactly the window $0\\le r\\le N$. The index $n=0$ is included, with $k=0$.",
+      "id": "degreewise-coefficient-equation",
+      "lean_fragment": "    (∀ N : ℕ, coeff N A = ∑ r ∈ Finset.range (N + 1), coeff N (a222013Term r A)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 0$,\n\n$$ a(n)\\ \\text{is odd}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb{Z}_{\\ge 0},\\ n=2^k-1. $$",
+      "id": "all-index-parity-biconditional",
+      "lean_fragment": "    ∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c9266b6843001ed747a7481e05ccef117708ad9e",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the full parity classification at every nonnegative index. It expresses the formal generating identity coefficient by coefficient, using the exact finite range at each degree.",
+      "credit": "Paul D. Hanna defined A222013 and posed the parity conjecture on December 6, 2024. Lien-Hung Su gave the full written proof in a separate November 5, 2026 OEIS comment. The Lean adapter cites the fixed TrureTuring declaration hanna_conjecture.",
+      "motivation": "Hanna asked which coefficients of an implicitly specified ordinary integer power series are odd. The defining factorial product sum gives the sequence but does not visibly describe the odd positions.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the formal power series in $\\mathbb{Z}[[x]]$ with $A(0)=1$ satisfying\n\n$$ A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r(r+1)/2}}{\\prod_{k=1}^{r}\\bigl(1+kxA(x)^k\\bigr)}. $$\n\nProve that for every integer $n\\ge 0$,\n\n$$ a(n)\\ \\text{is odd}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb{Z}_{\\ge 0},\\ n=2^k-1. $$",
+      "title": "Hanna’s parity conjecture for OEIS A222013"
+    },
+    "zh": {
+      "contribution": "目标保留了对所有非负下标成立的奇性充要条件，并按次数逐系数表达定义方程。每个次数只使用原形式无穷和所需的有限求和窗口。",
+      "credit": "Paul D. Hanna 定义了 A222013，并于 2024 年 12 月 6 日提出奇偶性猜想。Lien-Hung Su 于 2026 年 11 月 5 日在后续 OEIS 注释中写出完整证明。Lean 解答引用固定版本的 TrureTuring 声明 hanna_conjecture。",
+      "motivation": "Hanna 提出的原问题是确定一个隐式给定的整数形式幂级数中哪些项的系数为奇数。带阶乘权重的乘积求和式定义了数列，但奇数项的位置无法直接从该式读出。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为 $\\mathbb{Z}[[x]]$ 中满足 $A(0)=1$ 及下式的形式幂级数。\n\n$$ A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r(r+1)/2}}{\\prod_{k=1}^{r}\\bigl(1+kxA(x)^k\\bigr)}. $$\n\n证明对每个非负整数 $n$，\n\n$$ a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb{Z}_{\\ge 0},\\ n=2^k-1. $$",
+      "title": "Hanna 关于 OEIS A222013 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113452-4281-oeis-a222013-factorial-product-sum-catalan-parity",
+  "review_scope": {
+    "boundary_cases": "The r = 0 product is empty and the summand equals one. At degree zero the sum has only that term, and at n = 0 the parity assertion includes the witness k = 0.",
+    "correspondence": {
+      "conclusion": "For every natural n, coeff n A is odd exactly when some natural k satisfies n + 1 = 2^k. This is the same support as the source condition n = 2^k − 1.",
+      "correspondence": "Taking the coefficient of degree N converts the formal sum into the exact Lean coefficient identity. Finset.range r with index k + 1 gives the source product, and positivity of powers of two gives the index rewrite.",
+      "definitions": "A(x) denotes an ordinary integer formal series. The numerator carries the factorial and triangular exponent, and the denominator is the product of formal units indexed from one through r.",
+      "hypotheses": "The constant coefficient is one and the defining series identity holds. Lean expresses the identity for every coefficient using exactly the finite range of contributing indices.",
+      "reviewer": "site-review-4ywUXsQI3D-O1TX57PbGQNwcIkgwr_40YmSmre4OXBk",
+      "scope": "The scope is the single original biconditional in A222013. Both directions and the zero index are included. The comparative identities and cross-references pose no independent questions.",
+      "source_statement": "The archived A222013 heading defines A(x), OFFSET includes zero, and Hanna’s signed December 6, 2024 COMMENTS line states the full parity biconditional."
+    },
+    "dependencies": "Mathlib supplies integer formal series, integer parity and invOfUnit. The proof adapter uses the fixed TrureTuring generating_unique, generatingSeries, and hanna_conjecture declarations.",
+    "domains": "Use PowerSeries ℤ for the generating series, integer coefficients for oddness, and ℕ for the summand indices, coefficient degrees, theorem indices and power-of-two exponents.",
+    "nonvacuity": "The fixed upstream generating_equation produces a normalized series satisfying the full coefficient identity. The upstream generating_unique identifies it with every A meeting the target hypotheses.",
+    "preparer": "site-publication-c9266b6843001ed747a7481e05ccef117708ad9e",
+    "reviewer": "site-review-4ywUXsQI3D-O1TX57PbGQNwcIkgwr_40YmSmre4OXBk",
+    "source_sha256": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c",
+    "target_digest": "5ef7ef9b33098ff55656e664d4df30b37e80fc2b20be123e2a8e394b998eb410"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna",
+      "Lien-Hung Su"
+    ],
+    "locator": "OEIS A222013, COMMENTS, Paul D. Hanna’s signed conjecture dated December 6, 2024. The defining equation is in the sequence heading. Su’s complete proof follows in the COMMENTS paragraph dated November 5, 2026.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the parity conjecture on December 6, 2024. Lien-Hung Su gave a written proof for all nonnegative indices in a separate OEIS comment on November 5, 2026. The cited fixed TrureTuring theorem hanna_conjecture proves the same biconditional in Lean, with generating_equation and generating_unique identifying the integer power series.",
+    "revision": "c9266b6843001ed747a7481e05ccef117708ad9e",
+    "sha256": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c"
+  },
+  "source_digest": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c",
+  "sources": {
+    "README.md": {
+      "sha256": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\nopen scoped BigOperators\n\nprivate noncomputable def a222013Term (r : ℕ) (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  C (r.factorial : ℤ) * X ^ r * A ^ (r * (r + 1) / 2) *\n    invOfUnit (∏ k ∈ Finset.range r, (1 + C ((k + 1 : ℕ) : ℤ) * X * A ^ (k + 1))) 1\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ, constantCoeff A = 1 →\n    (∀ N : ℕ, coeff N A = ∑ r ∈ Finset.range (N + 1), coeff N (a222013Term r A)) →\n    ∀ n : ℕ, Odd (coeff n A) ↔ ∃ k : ℕ, n + 1 = 2 ^ k\n",
+    "state": "preparing",
+    "target_digest": "5ef7ef9b33098ff55656e664d4df30b37e80fc2b20be123e2a8e394b998eb410"
+  },
+  "target_id": "proposition"
+}
