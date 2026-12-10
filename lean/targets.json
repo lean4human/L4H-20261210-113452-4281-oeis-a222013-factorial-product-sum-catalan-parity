@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-113452-4281-oeis-a222013-factorial-product-sum-catalan-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n$ be the formal power series in $\\mathbb{Z}[[x]]$ with $A(0)=1$ satisfying\n\n$$ A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r(r+1)/2}}{\\prod_{k=1}^{r}\\bigl(1+kxA(x)^k\\bigr)}. $$\n\nProve that for every integer $n\\ge 0$,\n\n$$ a(n)\\ \\text{is odd}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb{Z}_{\\ge 0},\\ n=2^k-1. $$",
+          "title": "Hanna’s parity conjecture for OEIS A222013",
+          "value": "This classifies the odd coefficients of an implicitly defined integer series by the simple condition that $n+1$ is a power of $2$."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 为 $\\mathbb{Z}[[x]]$ 中满足 $A(0)=1$ 及下式的形式幂级数。\n\n$$ A(x)=\\sum_{r\\ge 0}\\frac{r!\\,x^r\\,A(x)^{r(r+1)/2}}{\\prod_{k=1}^{r}\\bigl(1+kxA(x)^k\\bigr)}. $$\n\n证明对每个非负整数 $n$，\n\n$$ a(n)\\text{ 为奇数}\\quad\\Longleftrightarrow\\quad \\exists\\, k\\in\\mathbb{Z}_{\\ge 0},\\ n=2^k-1. $$",
+          "title": "Hanna 关于 OEIS A222013 的奇偶性猜想",
+          "value": "这一结论完整刻画了隐式定义的整数系数幂级数中的奇项，下标 $n$ 恰为比 $2$ 的幂小 $1$ 的非负整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna",
+          "Lien-Hung Su"
+        ],
+        "locator": "OEIS A222013, COMMENTS, Paul D. Hanna’s signed conjecture dated December 6, 2024. The defining equation is in the sequence heading. Su’s complete proof follows in the COMMENTS paragraph dated November 5, 2026.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the parity conjecture on December 6, 2024. Lien-Hung Su gave a written proof for all nonnegative indices in a separate OEIS comment on November 5, 2026. The cited fixed TrureTuring theorem hanna_conjecture proves the same biconditional in Lean, with generating_equation and generating_unique identifying the integer power series.",
+        "revision": "c9266b6843001ed747a7481e05ccef117708ad9e",
+        "sha256": "75c7ff760a543a0a0166ef11366cce5307172d93c8f6740083c2cc68b28fc64c"
+      },
+      "state": "preparing",
+      "target_digest": "5ef7ef9b33098ff55656e664d4df30b37e80fc2b20be123e2a8e394b998eb410"
+    }
+  }
 }
